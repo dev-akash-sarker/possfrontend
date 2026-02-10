@@ -17,7 +17,7 @@ export default function HomeCentral() {
     const allproduct = async () => {
       try {
         setLoading(true);
-        const response = await fetch("http://localhost:8000/product/list");
+        const response = await fetch(`${import.meta.env.VITE_BACKENDURL}/product/list`);
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);

@@ -10,7 +10,6 @@ import Addproduct from "./admin/product/addproduct/index.tsx";
 import ViewProduct from "./admin/product/viewproduct/index.tsx";
 import HomeCentral from "./home/index.tsx";
 import Dashboard from "./admin/dashboard/Dashboard.tsx";
-import ProtectedDashboard from "./ProtectedRoutes/protectedDashbord.tsx";
 import ProtectedAuthentication from "./ProtectedRoutes/protectedAuthentication.tsx";
 
 function App() {
@@ -52,33 +51,33 @@ function App() {
         <Route
           path="/admin"
           element={
-            <ProtectedDashboard>
+            <ProtectedAuthentication>
               <Adminsidebar />
-            </ProtectedDashboard>
+            </ProtectedAuthentication>
           }
         >
           <Route
             index
             element={
-              <ProtectedDashboard>
+              <ProtectedAuthentication>
                 <Dashboard />
-              </ProtectedDashboard>
+              </ProtectedAuthentication>
             }
           />
           <Route
             path="product/addproduct"
             element={
-              <ProtectedDashboard>
+              <ProtectedAuthentication>
                 <Addproduct />
-              </ProtectedDashboard>
+              </ProtectedAuthentication>
             }
           />
           <Route
             path="product/allproduct"
             element={
-              <ProtectedDashboard>
+              <ProtectedAuthentication>
                 <ViewProduct />
-              </ProtectedDashboard>
+              </ProtectedAuthentication>
             }
           />
         </Route>
@@ -90,9 +89,7 @@ function App() {
         <Route
           path="/admin/signin"
           element={
-            <ProtectedAuthentication>
-              <AdminLogin />
-            </ProtectedAuthentication>
+       <AdminLogin />
           }
         />
 

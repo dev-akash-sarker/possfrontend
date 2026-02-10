@@ -30,7 +30,7 @@ export default function Addproduct() {
     stock_quantity: number;
   }) => {
     try {
-      const response = await fetch("http://localhost:8000/product/create", {
+      const response = await fetch(`${import.meta.env.VITE_BACKENDURL}/product/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),

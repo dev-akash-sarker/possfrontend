@@ -18,7 +18,7 @@ function AdminLogin() {
     remember?: boolean;
   }) => {
     try {
-      const response = await fetch("http://localhost:8000/auth/admin/signin", {
+      const response = await fetch(`${import.meta.env.VITE_BACKENDURL}/auth/admin/signin`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

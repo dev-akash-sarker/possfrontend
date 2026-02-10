@@ -8,7 +8,7 @@ function AdminRegistration() {
   const [adminExists, setAdminExists] = useState<boolean | null>(null);
   useEffect(() => {
     // Check the backend on page load
-    fetch("http://localhost:8000/auth/admin-exists")
+    fetch(`${import.meta.env.VITE_BACKENDURL}/auth/admin-exists`)
       .then((res) => res.json())
       .then((data) => {
         if (data.exists === true) {

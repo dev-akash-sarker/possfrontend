@@ -91,7 +91,9 @@ const ViewProduct: React.FC = () => {
   const listproducts = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:8000/product/list");
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKENDURL}/product/list`,
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -104,7 +106,7 @@ const ViewProduct: React.FC = () => {
       const formattedData: DataType[] = data.map(
         (item: {
           _id: number;
-          id?:number;
+          id?: number;
           name: string;
           sku: string;
           price: number;
