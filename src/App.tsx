@@ -25,7 +25,7 @@ function App() {
 
   const isExist = async () => {
     try {
-      const response = await fetch("http://localhost:8000/auth/admin-exists");
+      const response = await fetch(`${import.meta.env.VITE_BACKENDURL}/auth/admin-exists`);
 
       // Always check if the response is okay (status 200-299)
       if (!response.ok) {
