@@ -1,10 +1,17 @@
 import { Card, Flex, Spin, message } from "antd";
 import { useEffect, useState } from "react";
 import { Bounce, toast, ToastContainer } from "react-toastify";
-
+interface Product {
+  id?: number | string;
+  _id?: string; // For MongoDB compatibility
+  name: string;
+  sku: string;
+  price: number;
+  stock_quantity: number;
+}
 export default function HomeCentral() {
   const [loading, setLoading] = useState(false);
-  const [mydata, setMydata] = useState<any[]>([]);
+  const [mydata, setMydata] = useState<Product[]>([]);
 
   useEffect(() => {
     const allproduct = async () => {
@@ -28,7 +35,8 @@ export default function HomeCentral() {
     allproduct();
   }, []);
 
-  const handleSell = async (item: any) => {
+
+  const handleSell = async (item: Product) => {
     try {
       const response = await fetch("http://localhost:8000/sale/create", {
         method: "POST",
@@ -87,9 +95,11 @@ export default function HomeCentral() {
         theme="light"
         transition={Bounce}
       />
-      {mydata.map((item, index) => (
-        <Flex vertical={false} flex="normal" key={item._id || item.id || index}  gap="large">
+
+      <Flex vertical={false} flex="normal" gap="large">
+        {mydata.map((item, index) => (
           <Card
+            key={item._id || item.id || index}
             style={{
               width: 300,
               marginBottom: 16,
@@ -113,8 +123,8 @@ export default function HomeCentral() {
               Sell
             </button>
           </Card>
-        </Flex>
-      ))}
+        ))}
+      </Flex>
     </>
   );
 }

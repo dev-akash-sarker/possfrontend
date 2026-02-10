@@ -9,6 +9,9 @@ import Adminsidebar from "./admin/index.tsx";
 import Addproduct from "./admin/product/addproduct/index.tsx";
 import ViewProduct from "./admin/product/viewproduct/index.tsx";
 import HomeCentral from "./home/index.tsx";
+import Dashboard from "./admin/dashboard/Dashboard.tsx";
+import ProtectedDashboard from "./ProtectedRoutes/protectedDashbord.tsx";
+import ProtectedAuthentication from "./ProtectedRoutes/protectedAuthentication.tsx";
 
 function App() {
   const { logout, refreshToken } = useContext(LoginContext);
@@ -45,22 +48,53 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<HomeCentral/>} />
-        {refreshToken !== "" && (
-          <Route path="/admin" element={<Adminsidebar />}>
-            <Route index element="home" />
-            <Route path="product/addproduct" element={<Addproduct />} />
-            <Route path="product/allproduct" element={<ViewProduct />} />
-          </Route>
-        )}
+        <Route path="/" element={<HomeCentral />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedDashboard>
+              <Adminsidebar />
+            </ProtectedDashboard>
+          }
+        >
+          <Route
+            index
+            element={
+              <ProtectedDashboard>
+                <Dashboard />
+              </ProtectedDashboard>
+            }
+          />
+          <Route
+            path="product/addproduct"
+            element={
+              <ProtectedDashboard>
+                <Addproduct />
+              </ProtectedDashboard>
+            }
+          />
+          <Route
+            path="product/allproduct"
+            element={
+              <ProtectedDashboard>
+                <ViewProduct />
+              </ProtectedDashboard>
+            }
+          />
+        </Route>
         <Route path="/hooks/contextapi/js/home" element={<Home />} />
         {!adminext && (
           <Route path="/admin/signup" element={<AdminRegistration />} />
         )}
 
-        {refreshToken === "" && (
-          <Route path="/admin/signin" element={<AdminLogin />} />
-        )}
+        <Route
+          path="/admin/signin"
+          element={
+            <ProtectedAuthentication>
+              <AdminLogin />
+            </ProtectedAuthentication>
+          }
+        />
 
         {refreshToken !== "" && (
           <Route path="/admin" element={<Adminsidebar />} />
